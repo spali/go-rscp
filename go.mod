@@ -2,7 +2,7 @@ module github.com/spali/go-rscp
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/alvaroloes/enumer v1.1.2
