@@ -16,4 +16,4 @@ jobs:
     permissions:
       contents: write # delete dev pre-releases of closed pull requests
       pull-requests: write # add labels
-    uses: spali/.github/.github/workflows/pr.yml@db96245cb85489fe8bd5b8a00ec05a030fb6e97e # v5.9.0
+    uses: spali/.github/.github/workflows/pr.yml@350a12577741e8316e0ae54d59910919446c27da # v5.10.0
