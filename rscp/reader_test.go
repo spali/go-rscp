@@ -506,3 +506,14 @@ func TestRead(t *testing.T) {
 		})
 	}
 }
+
+func TestReadMessageNone(t *testing.T) {
+	buf := bytes.NewReader([]byte{0x01, 0x02, 0x80, 0x01, byte(None), 0, 0})
+	msg, err := readMessage(buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if msg.Tag != EMS_DEACTIVATE_REMOTE_CONTROL || msg.DataType != None || msg.Value != nil {
+		t.Fatalf("unexpected response: %v", msg)
+	}
+}
