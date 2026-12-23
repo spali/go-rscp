@@ -115,6 +115,10 @@ func readMessage(buf *bytes.Reader) (*Message, error) {
 		})
 		return nil, fmt.Errorf("length %d does not match expected length of data type %s: %w", l, m.DataType, ErrRscpDataLimitExceeded)
 	}
+	if m.DataType == None {
+		return m, nil
+	}
+
 	// read data
 	v := m.DataType.newEmpty(l)
 	if err := read(buf, v, l); err != nil {
